@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400">
+<rect width="400" height="400" fill="#e6ece4"/>
+<ellipse cx="200" cy="215" rx="115" ry="55" fill="#3b3631"/><ellipse cx="200" cy="200" rx="115" ry="55" fill="#2b2620"/><rect x="310" y="190" width="70" height="14" rx="7" fill="#2b2620"/>
+<text x="200" y="380" font-family="Arial" font-size="16" text-anchor="middle" fill="#8a7f70">Product ki photo yahan lagayein</text>
+</svg>
