@@ -1,0 +1,444 @@
+/* =====================================================================
+   globals.css  --  Poori website ka design (rang, font, layout)
+   ---------------------------------------------------------------------
+   RANG BADALNE KE LIYE: sirf neeche "1. RANG" wale hisse ko badlein.
+   Contents:
+     1. RANG          2. BASIC        3. NAVBAR        4. VIDEO
+     5. SECTIONS      6. PRODUCTS     7. BANNER        8. FOUNDERS
+     9. ABOUT PAGE   10. LOGIN       11. EMPTY PAGE   12. FOOTER
+    13. WHATSAPP     14. MOBILE (responsive)
+   ===================================================================== */
+
+/* ---------- 1. RANG (yahin se poori website ke rang badalte hain) ---------- */
+:root {
+  --bg: #faf7f2;          /* page ka halka cream background */
+  --surface: #ffffff;     /* dabbon ka safed rang */
+  --text: #2b2620;        /* gehra text */
+  --muted: #7a7066;       /* halka text */
+  --accent: #b08d57;      /* sunehra (brass) rang */
+  --accent-dark: #8a6a3a; /* gehra sunehra */
+  --dark: #1f1b16;        /* footer ka gehra rang */
+  --line: #e8e0d3;        /* patli lakeer ka rang */
+  --whatsapp: #25d366;    /* WhatsApp ka hara */
+  --font-heading: "Cormorant Garamond", Georgia, serif;
+  --font-body: "Jost", system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+
+/* ---------- 2. BASIC ---------- */
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: var(--font-body);
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+img, video, iframe { display: block; max-width: 100%; }
+a { color: inherit; text-decoration: none; }
+ul { list-style: none; }
+button, input { font: inherit; color: inherit; }
+button { cursor: pointer; }
+h1, h2, h3 { font-family: var(--font-heading); font-weight: 600; line-height: 1.2; }
+
+.container { width: 100%; max-width: 1200px; margin: 0 auto; padding: 0 20px; }
+.container.narrow { max-width: 780px; }
+
+/* Buttons */
+.btn {
+  display: inline-block;
+  padding: 11px 26px;
+  border-radius: 2px;
+  font-size: 0.92rem;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  text-align: center;
+  border: 1px solid var(--text);
+  transition: all 0.25s ease;
+}
+.btn-solid { background: var(--text); color: #fff; }
+.btn-solid:hover { background: var(--accent-dark); border-color: var(--accent-dark); }
+.btn-outline { background: transparent; color: var(--text); }
+.btn-outline:hover { background: var(--text); color: #fff; }
+
+/* ---------- 3. NAVBAR ---------- */
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: var(--surface);
+  border-bottom: 1px solid var(--line);
+}
+.header-inner {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  min-height: 78px;
+}
+
+/* Logo: gol circle mein CBS aur chhota naam */
+.brand { display: flex; align-items: center; gap: 12px; flex-shrink: 0; }
+.logo-circle {
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  background: var(--dark);
+  color: #fff;
+  border: 2px solid var(--accent);
+  outline: 2px solid var(--dark);
+  outline-offset: 2px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 6px;
+}
+.logo-big {
+  font-family: var(--font-heading);
+  font-size: 1.3rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  line-height: 1;
+  color: var(--accent);
+}
+.logo-small {
+  font-size: 0.34rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  line-height: 1.2;
+  margin-top: 3px;
+}
+.brand-name { font-family: var(--font-heading); font-size: 1.5rem; font-weight: 700; line-height: 1.1; }
+
+/* Menu links */
+.nav-links { display: flex; align-items: center; align-self: stretch; gap: 24px; margin-left: 8px; }
+.nav-links a {
+  white-space: nowrap;
+  font-size: 0.9rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 6px 0;
+  border-bottom: 2px solid transparent;
+  transition: border-color 0.2s, color 0.2s;
+}
+.nav-links a:hover { color: var(--accent-dark); border-color: var(--accent); }
+
+/* Products ki dropdown (hover par poori chaudai mein khulti hai) */
+.has-dropdown { display: flex; align-items: center; align-self: stretch; gap: 2px; }
+.dropdown-toggle {
+  width: 24px; height: 24px; border: 0; background: transparent;
+  display: flex; align-items: center; justify-content: center;
+  border-radius: 50%; transition: transform 0.2s;
+}
+.has-dropdown:hover .dropdown-toggle, .has-dropdown.open .dropdown-toggle { transform: rotate(180deg); }
+.dropdown {
+  display: none;
+  position: absolute; left: 0; right: 0; top: 100%;
+  background: var(--surface);
+  border-top: 1px solid var(--line);
+  box-shadow: 0 22px 34px rgba(43, 38, 32, 0.12);
+  padding: 26px 0 28px;
+}
+.has-dropdown:hover .dropdown, .has-dropdown.open .dropdown { display: block; }
+.dropdown-title { font-family: var(--font-heading); font-size: 1.5rem; font-weight: 600; margin-bottom: 12px; }
+.dropdown-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0 32px; }
+/* dropdown ke andar ke link (upar wale menu link ki style se alag) */
+.nav-links .dropdown a {
+  display: flex; align-items: center; gap: 8px;
+  font-size: 1rem; font-weight: 400; letter-spacing: 0; text-transform: none;
+  padding: 10px 0; border-bottom: 1px solid var(--line);
+}
+.nav-links .dropdown a:hover { color: var(--accent-dark); padding-left: 6px; }
+.nav-links .dropdown .dropdown-all {
+  display: inline-block; margin-top: 18px; border: 0;
+  font-size: 0.88rem; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase; color: var(--accent-dark);
+}
+.hot-badge {
+  background: #c0392b; color: #fff;
+  font-size: 0.62rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase;
+  padding: 2px 7px; border-radius: 10px;
+}
+
+/* Search bar */
+.search {
+  flex: 1 1 150px;
+  min-width: 150px;
+  max-width: 340px;
+  margin-left: auto;
+  display: flex;
+  border: 1px solid var(--line);
+  border-radius: 40px;
+  background: var(--bg);
+  overflow: hidden;
+}
+.search input { flex: 1; min-width: 0; border: 0; background: transparent; padding: 10px 6px 10px 18px; outline: none; }
+.search button { border: 0; background: transparent; padding: 0 14px; display: flex; align-items: center; }
+.search:focus-within { border-color: var(--accent); }
+
+/* Login / Wishlist / Cart icons */
+.nav-icons { display: flex; align-items: center; gap: 6px; }
+.nav-icons a, .menu-toggle {
+  width: 42px;
+  height: 42px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  border: 0;
+  background: transparent;
+  transition: background 0.2s, color 0.2s;
+}
+.nav-icons a:hover, .menu-toggle:hover { background: var(--bg); color: var(--accent-dark); }
+.menu-toggle { display: none; }
+
+/* ---------- 4. VIDEO ---------- */
+.hero-video {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  max-height: 78vh;
+  background: #000;
+  overflow: hidden;
+}
+.hero-video video, .hero-video iframe { width: 100%; height: 100%; object-fit: cover; border: 0; }
+.hero-empty {
+  background: linear-gradient(135deg, #2b2620, #4a3f31);
+  color: #e9dfcf;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 20px;
+}
+.hero-empty-title { font-family: var(--font-heading); font-size: clamp(1.8rem, 5vw, 3.2rem); color: var(--accent); margin-bottom: 8px; }
+
+/* ---------- 5. SECTIONS ---------- */
+.section { padding: 64px 0; }
+.section-alt { background: #f3ede2; }
+.section-title { text-align: center; font-size: clamp(1.9rem, 4vw, 2.7rem); }
+.section-sub { text-align: center; color: var(--muted); margin: 6px 0 38px; }
+
+/* ---------- 6. PRODUCTS ---------- */
+.product-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; margin-top: 32px; }
+.section-sub + .product-grid { margin-top: 0; }
+.product-card { background: var(--surface); border: 1px solid var(--line); transition: box-shadow 0.3s, transform 0.3s; }
+.product-card:hover { box-shadow: 0 12px 30px rgba(43, 38, 32, 0.1); transform: translateY(-3px); }
+.product-image { position: relative; aspect-ratio: 1 / 1; background: var(--bg); overflow: hidden; }
+.product-image img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s ease; }
+.product-card:hover .product-image img { transform: scale(1.05); }
+.product-tag {
+  position: absolute; top: 12px; left: 12px;
+  background: var(--dark); color: #fff;
+  font-size: 0.7rem; letter-spacing: 0.1em; text-transform: uppercase;
+  padding: 4px 10px;
+}
+.product-heart {
+  position: absolute; top: 8px; right: 8px;
+  width: 38px; height: 38px; border-radius: 50%; border: 0;
+  background: rgba(255, 255, 255, 0.92);
+  display: flex; align-items: center; justify-content: center;
+}
+.product-heart:hover { color: #c0392b; }
+.product-info { padding: 16px; text-align: center; }
+.product-category { font-size: 0.75rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); }
+.product-name { font-size: 1.2rem; margin: 4px 0 8px; }
+.product-price { margin-bottom: 14px; }
+.product-price strong { font-size: 1.1rem; font-weight: 600; }
+.product-price s { color: var(--muted); margin-left: 8px; font-size: 0.92rem; }
+.product-info .btn { width: 100%; padding: 9px 12px; font-size: 0.82rem; }
+
+/* ---------- 7. SCROLLING BANNER (left se right) ---------- */
+.marquee { background: var(--dark); color: #f1e6d3; overflow: hidden; padding: 20px 0; }
+.marquee-track { display: flex; width: max-content; animation: marquee-right 38s linear infinite; }
+.marquee:hover .marquee-track { animation-play-state: paused; }
+.marquee-item {
+  font-family: var(--font-heading);
+  font-size: 1.7rem;
+  font-weight: 600;
+  white-space: nowrap;
+  display: flex;
+  align-items: center;
+}
+.marquee-dot { color: var(--accent); font-size: 1rem; margin: 0 28px; }
+@keyframes marquee-right {
+  from { transform: translateX(-50%); }
+  to { transform: translateX(0); }
+}
+
+/* ---------- 8. FOUNDERS ---------- */
+.founders { display: flex; justify-content: center; gap: 56px; flex-wrap: wrap; }
+.founder { text-align: center; width: 200px; }
+.founder-photo {
+  width: 180px; height: 180px; margin: 0 auto 16px;
+  border-radius: 50%; overflow: hidden;
+  border: 3px solid var(--accent);
+  outline: 1px solid var(--line); outline-offset: 5px;
+  background: var(--line);
+}
+.founder-photo img { width: 100%; height: 100%; object-fit: cover; }
+.founder h3 { font-size: 1.35rem; }
+.founder p { color: var(--muted); font-size: 0.92rem; }
+
+/* ---------- 9. ABOUT PAGE ---------- */
+.page-banner { background: var(--dark); color: #fff; text-align: center; padding: 70px 0; }
+.page-banner h1 { font-size: clamp(2.2rem, 6vw, 3.6rem); }
+.eyebrow { color: var(--accent); letter-spacing: 0.2em; text-transform: uppercase; font-size: 0.82rem; margin-bottom: 8px; }
+.about-text { font-size: 1.08rem; color: #4a423a; margin-bottom: 20px; text-align: center; }
+.values { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; margin-top: 32px; }
+.value-card { background: var(--surface); border: 1px solid var(--line); padding: 30px 24px; text-align: center; }
+.value-card h3 { font-size: 1.4rem; margin-bottom: 8px; color: var(--accent-dark); }
+.value-card p { color: var(--muted); }
+.cta { text-align: center; }
+.cta .section-title { margin-bottom: 20px; }
+
+/* Products page: category ke button (chips) */
+.chips { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-bottom: 36px; }
+.chip {
+  padding: 8px 18px; border: 1px solid var(--line); border-radius: 30px;
+  background: var(--surface); font-size: 0.9rem; white-space: nowrap;
+  transition: all 0.2s;
+}
+.chip:hover { border-color: var(--accent); color: var(--accent-dark); }
+.chip.active { background: var(--text); border-color: var(--text); color: #fff; }
+.section-cta { text-align: center; margin-top: 36px; }
+.chips + .product-grid { margin-top: 0; }
+
+/* ---------- 10. LOGIN / SIGN UP ---------- */
+.auth-section { padding: 48px 0 72px; }
+.auth-card {
+  max-width: 440px; margin: 0 auto;
+  background: var(--surface); border: 1px solid var(--line);
+  padding: 32px 30px; box-shadow: 0 14px 40px rgba(43, 38, 32, 0.08);
+}
+.auth-tabs { display: grid; grid-template-columns: 1fr 1fr; border-bottom: 1px solid var(--line); margin-bottom: 24px; }
+.auth-tabs button {
+  border: 0; background: transparent; padding: 12px;
+  font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase; font-size: 0.88rem;
+  color: var(--muted); border-bottom: 2px solid transparent; margin-bottom: -1px;
+}
+.auth-tabs button.active { color: var(--text); border-bottom-color: var(--accent); }
+.auth-title { text-align: center; font-size: 2rem; }
+.auth-sub { text-align: center; color: var(--muted); margin: 4px 0 22px; }
+.auth-form { display: flex; flex-direction: column; gap: 14px; }
+.auth-form label { display: flex; flex-direction: column; gap: 5px; font-size: 0.88rem; font-weight: 500; }
+.auth-form input { padding: 11px 14px; border: 1px solid var(--line); background: var(--bg); outline: none; border-radius: 2px; }
+.auth-form input:focus { border-color: var(--accent); background: #fff; }
+.auth-forgot { align-self: flex-end; font-size: 0.85rem; color: var(--accent-dark); }
+.auth-form .btn { width: 100%; padding: 13px; margin-top: 4px; }
+.auth-message { text-align: center; font-size: 0.9rem; color: var(--accent-dark); background: #f6efe2; padding: 10px; }
+.auth-switch { text-align: center; margin-top: 20px; font-size: 0.92rem; color: var(--muted); }
+.auth-switch button { border: 0; background: none; color: var(--accent-dark); font-weight: 600; text-decoration: underline; }
+
+/* ---------- 11. KHALI PAGE (cart, wishlist, search) ---------- */
+.empty-state { text-align: center; padding: 30px 0 20px; }
+.empty-state p { color: var(--muted); margin: 10px 0 24px; }
+
+/* ---------- 12. FOOTER ---------- */
+.footer { background: var(--dark); color: #cfc4b3; padding-top: 56px; }
+.footer-grid { display: grid; grid-template-columns: 1.2fr 0.8fr 1.4fr 1fr; gap: 36px; }
+.footer-title { font-size: 1.7rem; color: #fff; margin-bottom: 8px; }
+.footer-heading { font-family: var(--font-heading); font-size: 1.3rem; color: var(--accent); margin-bottom: 14px; font-weight: 600; }
+.footer-text { margin-bottom: 16px; }
+.footer-social { display: flex; gap: 10px; }
+.footer-social a {
+  width: 40px; height: 40px; border-radius: 50%;
+  border: 1px solid #4a4238;
+  display: flex; align-items: center; justify-content: center;
+  transition: all 0.2s;
+}
+.footer-social a:hover { background: var(--accent); border-color: var(--accent); color: #fff; }
+.footer-list li { margin-bottom: 9px; font-size: 0.95rem; }
+.footer-list a:hover { color: var(--accent); }
+.footer-list.with-icons li { display: flex; gap: 10px; align-items: flex-start; }
+.footer-list.with-icons svg { flex-shrink: 0; margin-top: 3px; color: var(--accent); }
+.block { display: block; }
+.pay-badges { display: flex; flex-wrap: wrap; gap: 8px; }
+.pay-badge { border: 1px solid #4a4238; padding: 6px 12px; font-size: 0.8rem; letter-spacing: 0.04em; border-radius: 3px; background: #2a251f; color: #f1e6d3; }
+.footer-bottom { margin-top: 44px; border-top: 1px solid #3a342c; padding: 18px 20px; text-align: center; font-size: 0.85rem; color: #968b7b; }
+
+/* ---------- 13. TAIRTA HUA WHATSAPP BUTTON ---------- */
+.whatsapp-float {
+  position: fixed;
+  right: 20px;
+  bottom: 22px;
+  z-index: 60;
+  width: 60px; height: 60px;
+  border-radius: 50%;
+  background: var(--whatsapp);
+  color: #fff;
+  display: flex; align-items: center; justify-content: center;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.28);
+  animation: float-updown 2.2s ease-in-out infinite;
+}
+.whatsapp-float:hover { animation-play-state: paused; filter: brightness(1.08); }
+@keyframes float-updown {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+
+/* ---------- 14. MOBILE / TABLET (responsive) ---------- */
+@media (max-width: 1280px) {
+  .brand-name { display: none; }
+}
+
+@media (max-width: 1000px) {
+  .product-grid { grid-template-columns: repeat(2, 1fr); }
+  .footer-grid { grid-template-columns: 1fr 1fr; }
+  .nav-links { gap: 20px; }
+  .brand-name { display: none; }
+  .dropdown-grid { grid-template-columns: repeat(3, 1fr); }
+}
+
+@media (max-width: 760px) {
+  .header-inner { flex-wrap: wrap; gap: 10px 8px; min-height: 0; padding-top: 10px; padding-bottom: 10px; }
+  .brand-name { display: block; font-size: 1.2rem; }
+  .nav-icons { margin-left: auto; }
+  .menu-toggle { display: flex; }
+  .search { order: 3; flex: 1 1 100%; max-width: none; margin-left: 0; }
+
+  /* Mobile mein menu hamburger dabane par neeche khulta hai */
+  .nav-links {
+    order: 4; flex: 1 1 100%; margin-left: 0;
+    flex-direction: column; align-items: stretch; align-self: auto; gap: 0;
+    max-height: 0; overflow: hidden;
+    transition: max-height 0.3s ease;
+  }
+  .nav-links.open { max-height: 80vh; overflow-y: auto; border-top: 1px solid var(--line); }
+  .nav-links a { padding: 14px 4px; border-bottom: 1px solid var(--line); }
+
+  /* Mobile mein Products ki list: seedhi neeche khulti hai (sirf tap karne par) */
+  .has-dropdown { flex-wrap: wrap; align-self: auto; gap: 0; border-bottom: 1px solid var(--line); }
+  .has-dropdown > a { flex: 1; border-bottom: 0; }
+  .dropdown-toggle { width: 44px; height: 44px; }
+  .dropdown {
+    position: static; flex-basis: 100%;
+    box-shadow: none; border-top: 0; padding: 0 0 10px 14px;
+  }
+  .has-dropdown:hover .dropdown { display: none; }
+  .has-dropdown:hover .dropdown-toggle { transform: none; }
+  .has-dropdown.open .dropdown { display: block; }
+  .has-dropdown.open .dropdown-toggle { transform: rotate(180deg); }
+  .dropdown .container { padding: 0; }
+  .dropdown-title { display: none; }
+  .dropdown-grid { grid-template-columns: 1fr; }
+  .nav-links .dropdown a { padding: 11px 0; }
+  .chips { flex-wrap: nowrap; justify-content: flex-start; overflow-x: auto; padding-bottom: 8px; margin-left: -20px; margin-right: -20px; padding-left: 20px; padding-right: 20px; }
+
+  .logo-circle { width: 54px; height: 54px; }
+  .logo-big { font-size: 1.2rem; }
+  .section { padding: 46px 0; }
+  .values { grid-template-columns: 1fr; }
+  .founders { gap: 30px; }
+  .marquee-item { font-size: 1.3rem; }
+  .whatsapp-float { width: 54px; height: 54px; right: 14px; bottom: 16px; }
+}
+
+@media (max-width: 520px) {
+  .product-grid { gap: 12px; }
+  .product-info { padding: 12px 8px; }
+  .product-name { font-size: 1.02rem; }
+  .footer-grid { grid-template-columns: 1fr; }
+  .auth-card { padding: 26px 20px; }
+}

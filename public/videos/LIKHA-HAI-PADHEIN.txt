@@ -1,0 +1,11 @@
+VIDEO KAISE LAGAYEIN
+--------------------
+1. Apni video ko is folder (public/videos) mein daalein.
+2. Naam rakhein:  hero.mp4
+3. Phir data/siteData.js kholein aur "heroVideo" mein likhein:
+       src: "/videos/hero.mp4",
+4. File save karein. Website par video aa jayega.
+
+Dhyan dein: video bhari (heavy) na ho. 10-15 MB se chhoti rakhein,
+nahi to free hosting ki limit jaldi khatam hoti hai.
+Bhari video ke liye YouTube par upload karke uska link siteData.js mein daal dein.

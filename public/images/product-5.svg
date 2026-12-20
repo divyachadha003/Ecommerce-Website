@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400">
+<rect width="400" height="400" fill="#e9e6e0"/>
+<rect x="120" y="150" width="160" height="130" rx="18" fill="#b9b4ab"/><rect x="110" y="128" width="180" height="30" rx="12" fill="#8f8a82"/><circle cx="200" cy="112" r="14" fill="#2b2620"/>
+<text x="200" y="380" font-family="Arial" font-size="16" text-anchor="middle" fill="#8a7f70">Product ki photo yahan lagayein</text>
+</svg>

@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400">
+<rect width="400" height="400" fill="#c9b28a"/>
+<circle cx="200" cy="155" r="68" fill="#f4ecdd"/>
+<path d="M60 400c0-95 63-150 140-150s140 55 140 150Z" fill="#f4ecdd"/>
+<text x="200" y="385" font-family="Arial" font-size="20" text-anchor="middle" fill="#7a6648">Photo yahan lagayein</text>
+</svg>
