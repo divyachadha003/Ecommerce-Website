@@ -6,7 +6,7 @@
      1. RANG          2. BASIC        3. NAVBAR        4. VIDEO
      5. SECTIONS      6. PRODUCTS     7. BANNER        8. FOUNDERS
      9. ABOUT PAGE   10. LOGIN       11. EMPTY PAGE   12. FOOTER
-    13. WHATSAPP     14. MOBILE (responsive)
+    13. WHATSAPP     14. MOBILE (responsive)   15. NAYA LOGIN CARD
    ===================================================================== */
 
 /* ---------- 1. RANG (yahin se poori website ke rang badalte hain) ---------- */
@@ -441,4 +441,48 @@ h1, h2, h3 { font-family: var(--font-heading); font-weight: 600; line-height: 1.
   .product-name { font-size: 1.02rem; }
   .footer-grid { grid-template-columns: 1fr; }
   .auth-card { padding: 26px 20px; }
+}
+
+/* ---------- 15. NAYA LOGIN CARD ---------- */
+.ax-card {
+  width: min(440px, calc(100% - 28px)); margin: 28px auto;
+  background: var(--surface); border: 1px solid var(--line); border-top: 5px solid var(--accent);
+  border-radius: 18px; padding: 32px 30px; box-shadow: 0 24px 60px rgba(43, 38, 32, 0.14);
+}
+.ax-card h1 { text-align: center; font-size: 2rem; overflow-wrap: anywhere; }
+.ax-sub { text-align: center; color: var(--muted); margin: 4px 0 22px; }
+.ax-tabs { display: grid; grid-template-columns: 1fr 1fr; background: var(--bg); border-radius: 40px; padding: 5px; margin-bottom: 22px; }
+.ax-tabs button { border: 0; background: transparent; border-radius: 40px; padding: 10px; font-weight: 500; }
+.ax-tabs button.active { background: var(--dark); color: #fff; }
+.ax-card form { display: flex; flex-direction: column; gap: 14px; }
+.ax-field { display: flex; flex-direction: column; gap: 5px; }
+.ax-field label { font-size: 0.88rem; font-weight: 500; }
+.ax-box { display: flex; border: 1px solid var(--line); border-radius: 10px; background: var(--bg); }
+.ax-box:focus-within { border-color: var(--accent); background: #fff; box-shadow: 0 0 0 3px rgba(176, 141, 87, 0.18); }
+.ax-box.bad { border-color: #c0392b; }
+.ax-box input { flex: 1; min-width: 0; border: 0; background: transparent; outline: none; padding: 12px 14px; font-size: 16px; }
+.ax-eye { border: 0; background: transparent; padding: 0 14px; font-size: 0.82rem; color: var(--accent-dark); }
+.ax-error { color: #c0392b; }
+.ax-rules { display: grid; grid-template-columns: 1fr 1fr; gap: 2px 10px; font-size: 0.8rem; color: var(--muted); }
+.ax-rules li::before { content: "○ "; }
+.ax-rules li.ok { color: #1e7e45; }
+.ax-rules li.ok::before { content: "✓ "; }
+.ax-message { padding: 10px 12px; border-radius: 10px; font-size: 0.9rem; text-align: center; }
+.ax-message.ok { background: #e8f5ec; color: #1e6b3c; }
+.ax-message.bad { background: #fdecea; color: #a93226; }
+.ax-submit {
+  display: block; width: 100%; text-align: center; border: 0; border-radius: 40px; padding: 14px;
+  background: linear-gradient(135deg, var(--accent), var(--accent-dark)); color: #fff;
+  font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase;
+}
+.ax-submit:hover { filter: brightness(1.08); }
+.ax-submit:disabled { opacity: 0.6; cursor: wait; }
+.ax-link { border: 0; background: transparent; color: var(--accent-dark); text-decoration: underline; font-size: 0.9rem; margin: 12px 8px 0; }
+.ax-right { align-self: flex-end; margin: -4px 0 0; }
+.ax-center { text-align: center; }
+.ax-avatar { width: 76px; height: 76px; margin: 0 auto 14px; border-radius: 50%; background: var(--dark); color: var(--accent); display: flex; align-items: center; justify-content: center; font-size: 2rem; }
+
+@media (max-width: 420px) {
+  .ax-card { padding: 24px 18px; }
+  .ax-rules { grid-template-columns: 1fr; }
 }
