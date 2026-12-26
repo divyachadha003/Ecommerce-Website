@@ -8,6 +8,7 @@ import "./globals.css";
 import Navbar from "../components/Navbar";
 import Footer from "../components/Footer";
 import WhatsAppButton from "../components/WhatsAppButton";
+import { ShopProvider } from "../components/ShopProvider";
 import { siteData } from "../data/siteData";
 
 // Browser tab mein dikhne wala naam aur Google ke liye description
@@ -32,10 +33,13 @@ export default function RootLayout({ children }) {
         />
       </head>
       <body>
-        <Navbar />
-        <main>{children}</main>
-        <Footer />
-        <WhatsAppButton />
+        {/* ShopProvider: cart aur wishlist sabhi pages mein share karta hai */}
+        <ShopProvider>
+          <Navbar />
+          <main>{children}</main>
+          <Footer />
+          <WhatsAppButton />
+        </ShopProvider>
       </body>
     </html>
   );

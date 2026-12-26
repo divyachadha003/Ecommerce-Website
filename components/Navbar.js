@@ -12,10 +12,12 @@ import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { siteData, whatsappLink } from "../data/siteData";
 import { categories } from "../data/products";
+import { useShop } from "./ShopProvider";
 import { SearchIcon, UserIcon, HeartIcon, BagIcon, MenuIcon, CloseIcon } from "./Icons";
 
 export default function Navbar() {
   const router = useRouter();
+  const { cartCount, wishlistCount } = useShop(); // icon par number dikhane ke liye
   const [menuOpen, setMenuOpen] = useState(false); // mobile menu khula hai ya band
   const [productsOpen, setProductsOpen] = useState(false); // Products ki list khuli hai ya band
   const [query, setQuery] = useState(""); // search box mein jo likha hai
@@ -116,9 +118,11 @@ export default function Navbar() {
           </Link>
           <Link href="/wishlist" aria-label="Wishlist" title="Wishlist" onClick={closeMenu}>
             <HeartIcon />
+            {wishlistCount > 0 && <span className="badge">{wishlistCount}</span>}
           </Link>
           <Link href="/cart" aria-label="Cart" title="Cart" onClick={closeMenu}>
             <BagIcon />
+            {cartCount > 0 && <span className="badge">{cartCount}</span>}
           </Link>
           <button
             type="button"
