@@ -33,7 +33,7 @@ export default function AboutPage() {
       {/* ---------- 3. HUMARI KHAASIYAT ---------- */}
       <section className="section section-alt">
         <div className="container">
-          <h2 className="section-title">Hum Kyun Khaas Hain</h2>
+          <h2 className="section-title">Why Choose Us</h2>
           <div className="values">
             {values.map((item) => (
               <div key={item.title} className="value-card">
@@ -51,9 +51,9 @@ export default function AboutPage() {
       {/* ---------- 5. WHATSAPP BUTTON ---------- */}
       <section className="section cta">
         <div className="container">
-          <h2 className="section-title">Kuch poochhna hai?</h2>
+          <h2 className="section-title">Have a Question?</h2>
           <a className="btn btn-solid" href={whatsappLink()} target="_blank" rel="noopener noreferrer">
-            WhatsApp par baat karein
+            Chat with us on WhatsApp
           </a>
         </div>
       </section>

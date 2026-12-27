@@ -21,7 +21,7 @@ export default function HeroVideo() {
       <section className="hero-video hero-empty">
         <div>
           <p className="hero-empty-title">{siteData.shopName}</p>
-          <p>Video yahan aayega. Video lagane ka tareeka README mein likha hai.</p>
+          <p>Your video will appear here.</p>
         </div>
       </section>
     );
@@ -34,7 +34,7 @@ export default function HeroVideo() {
       {youtubeId ? (
         <iframe
           src={`https://www.youtube.com/embed/${youtubeId}?autoplay=1&mute=1&loop=1&playlist=${youtubeId}&controls=0&rel=0&playsinline=1`}
-          title="Dukaan ka video"
+          title="Shop video"
           allow="autoplay; encrypted-media; picture-in-picture"
           allowFullScreen
         />

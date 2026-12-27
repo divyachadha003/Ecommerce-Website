@@ -5,10 +5,10 @@ import { useEffect, useState } from "react";
 import { checkUsername, checkEmail, checkPassword, passwordRules } from "../lib/validate";
 
 const titles = {
-  login: ["Welcome Back", "Apne account mein login karein"],
-  signup: ["Account Banayein", "Kuch hi second lagenge"],
-  forgot: ["Password Bhool Gaye?", "Apna registered email likhiye"],
-  reset: ["Naya Password", "Email par aaya code aur naya password likhiye"],
+  login: ["Welcome Back", "Login to your account"],
+  signup: ["Create Account", "It takes only a few seconds"],
+  forgot: ["Forgot Password?", "Enter your registered email"],
+  reset: ["New Password", "Enter the code from your email and a new password"],
 };
 
 const empty = { identifier: "", username: "", email: "", code: "", password: "", confirm: "" };
@@ -20,7 +20,7 @@ export default function AuthForm() {
   const [message, setMessage] = useState(null); // { text, ok }
   const [busy, setBusy] = useState(false);
   const [show, setShow] = useState(false);
-  const [user, setUser] = useState(null); // pehle se login hai to
+  const [user, setUser] = useState(null); // already logged in ho to
 
   useEffect(() => {
     fetch("/api/auth/me").then((r) => r.json()).then((d) => setUser(d.user || null)).catch(() => {});
@@ -43,15 +43,15 @@ export default function AuthForm() {
   function validate() {
     const found = {};
     if (mode === "login") {
-      if (!form.identifier.trim()) found.identifier = "Email ya username likhiye";
-      if (!form.password) found.password = "Password likhiye";
+      if (!form.identifier.trim()) found.identifier = "Please enter your email or username";
+      if (!form.password) found.password = "Please enter your password";
     }
     if (mode === "signup") found.username = checkUsername(form.username.trim());
     if (mode === "signup" || mode === "forgot") found.email = checkEmail(form.email.trim());
-    if (mode === "reset" && !/^\d{6}$/.test(form.code.trim())) found.code = "6 number ka code likhiye";
+    if (mode === "reset" && !/^\d{6}$/.test(form.code.trim())) found.code = "Please enter the 6-digit code";
     if (mode === "signup" || mode === "reset") {
       found.password = checkPassword(form.password);
-      if (form.confirm !== form.password) found.confirm = "Dono password same nahi hain";
+      if (form.confirm !== form.password) found.confirm = "Both passwords do not match";
     }
     setErrors(found);
     return !Object.values(found).some(Boolean);
@@ -70,7 +70,7 @@ export default function AuthForm() {
       setMessage({ text: data.message, ok: res.ok });
       return res.ok ? data : null;
     } catch {
-      setMessage({ text: "Internet check kijiye aur dobara try kijiye", ok: false });
+      setMessage({ text: "Please check your internet and try again", ok: false });
       return null;
     } finally {
       setBusy(false);
@@ -123,9 +123,11 @@ export default function AuthForm() {
     return (
       <div className="ax-card ax-center">
         <div className="ax-avatar">{user.username[0].toUpperCase()}</div>
-        <h1>Namaste, {user.username}</h1>
-        <p className="ax-sub">Aap login hain</p>
-        <a href="/" className="ax-submit">Shopping Karein</a>
+        <h1>Hello, {user.username}</h1>
+        <p className="ax-sub">You are logged in</p>
+        <a href="/" className="ax-submit">Continue Shopping</a>
+        <a href="/orders" className="ax-link">My Orders</a>
+        {user.isAdmin && <a href="/admin" className="ax-link">Admin Panel</a>}
         <button type="button" className="ax-link" onClick={logout} disabled={busy}>Logout</button>
       </div>
     );
@@ -146,17 +148,17 @@ export default function AuthForm() {
       <p className="ax-sub">{sub}</p>
 
       <form onSubmit={submit} noValidate>
-        {mode === "login" && field("identifier", "Email ya Username", "text", { autoComplete: "username" })}
+        {mode === "login" && field("identifier", "Email or Username", "text", { autoComplete: "username" })}
         {mode === "signup" && field("username", "Username", "text", { autoComplete: "username", maxLength: 20 })}
         {(mode === "signup" || mode === "forgot") && field("email", "Email", "email", { autoComplete: "email" })}
         {mode === "reset" && field("code", "Verification Code", "text", { inputMode: "numeric", maxLength: 6, autoComplete: "one-time-code" })}
         {mode !== "forgot" &&
-          field("password", mode === "reset" ? "Naya Password" : "Password", "password", {
+          field("password", mode === "reset" ? "New Password" : "Password", "password", {
             autoComplete: mode === "login" ? "current-password" : "new-password",
           })}
         {(mode === "signup" || mode === "reset") && (
           <>
-            {field("confirm", "Password Dobara", "password", { autoComplete: "new-password" })}
+            {field("confirm", "Confirm Password", "password", { autoComplete: "new-password" })}
             <ul className="ax-rules">
               {passwordRules.map((r) => (
                 <li key={r.label} className={r.test(form.password) ? "ok" : ""}>{r.label}</li>
@@ -172,16 +174,16 @@ export default function AuthForm() {
         {message && <p className={`ax-message ${message.ok ? "ok" : "bad"}`} role="alert">{message.text}</p>}
 
         <button type="submit" className="ax-submit" disabled={busy}>
-          {busy ? "Ruk jaiye..." : { login: "Login", signup: "Sign Up", forgot: "Code Bhejein", reset: "Password Badlein" }[mode]}
+          {busy ? "Please wait..." : { login: "Login", signup: "Sign Up", forgot: "Send Code", reset: "Change Password" }[mode]}
         </button>
       </form>
 
       {(mode === "forgot" || mode === "reset") && (
         <div className="ax-center">
           {mode === "reset" && (
-            <button type="button" className="ax-link" onClick={() => go("forgot")}>Code dobara bhejein</button>
+            <button type="button" className="ax-link" onClick={() => go("forgot")}>Send code again</button>
           )}
-          <button type="button" className="ax-link" onClick={() => go("login")}>Login par wapas</button>
+          <button type="button" className="ax-link" onClick={() => go("login")}>Back to Login</button>
         </div>
       )}
     </div>

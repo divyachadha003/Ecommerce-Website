@@ -10,8 +10,8 @@ export default function Founders() {
   return (
     <section className="section">
       <div className="container">
-        <h2 className="section-title">Humare Founders</h2>
-        <p className="section-sub">Jinki mehnat se ye dukaan bani</p>
+        <h2 className="section-title">Our Founders</h2>
+        <p className="section-sub">The people behind this shop</p>
 
         <div className="founders">
           {siteData.founders.map((person) => (

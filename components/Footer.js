@@ -38,12 +38,13 @@ export default function Footer() {
             <li><Link href="/login">Login / Sign Up</Link></li>
             <li><Link href="/wishlist">Wishlist</Link></li>
             <li><Link href="/cart">Cart</Link></li>
+            <li><Link href="/orders">My Orders</Link></li>
           </ul>
         </div>
 
         {/* ---------- 3. CONTACT DETAIL ---------- */}
         <div>
-          <h4 className="footer-heading">Humse Sampark Karein</h4>
+          <h4 className="footer-heading">Contact Us</h4>
           <ul className="footer-list with-icons">
             <li>
               <PinIcon />
@@ -59,7 +60,7 @@ export default function Footer() {
             </li>
             <li>
               <WhatsAppIcon size={18} />
-              <a href={whatsappLink()} target="_blank" rel="noopener noreferrer">WhatsApp par message karein</a>
+              <a href={whatsappLink()} target="_blank" rel="noopener noreferrer">Message us on WhatsApp</a>
             </li>
             <li>
               <InstagramIcon />
@@ -78,7 +79,7 @@ export default function Footer() {
 
         {/* ---------- 4. PAYMENT KE TAREEKE ---------- */}
         <div>
-          <h4 className="footer-heading">Hum Ye Payment Lete Hain</h4>
+          <h4 className="footer-heading">We Accept</h4>
           <div className="pay-badges">
             {siteData.paymentMethods.map((method) => (
               <span key={method} className="pay-badge">{method}</span>
@@ -89,7 +90,7 @@ export default function Footer() {
 
       {/* ---------- 5. COPYRIGHT ---------- */}
       <div className="footer-bottom">
-        © {new Date().getFullYear()} {siteData.shopName}. Sabhi adhikaar surakshit.
+        © {new Date().getFullYear()} {siteData.shopName}. All rights reserved.
       </div>
     </footer>
   );

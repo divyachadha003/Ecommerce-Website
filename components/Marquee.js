@@ -1,5 +1,5 @@
 /* =====================================================================
-   Marquee.js  --  Left se right apne aap chalne wala banner
+   Marquee.js  --  Right se left apne aap chalne wala banner
    Shabd data/siteData.js ke "marqueeWords" se aate hain.
    ===================================================================== */
 
@@ -10,7 +10,7 @@ export default function Marquee() {
   const words = [...siteData.marqueeWords, ...siteData.marqueeWords];
 
   return (
-    <section className="marquee" aria-label="Humari khaasiyat">
+    <section className="marquee" aria-label="Our highlights">
       <div className="marquee-track">
         {words.map((word, index) => (
           <span key={index} className="marquee-item">

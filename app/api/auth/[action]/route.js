@@ -9,7 +9,7 @@ import { checkUsername, checkEmail, checkPassword } from "../../../../lib/valida
 
 const reply = (message, status = 200, extra = {}) => NextResponse.json({ message, ...extra }, { status });
 const text = (v) => (typeof v === "string" ? v : "");
-const SENT = "Agar ye email registered hai, to code bhej diya gaya hai. Inbox aur Spam dekhiye.";
+const SENT = "If this email is registered, a code has been sent. Please check your Inbox and Spam folder.";
 
 // Mail fail ho to bhi login nahi rukna chahiye
 async function welcome(user) {
@@ -30,25 +30,25 @@ async function signup(body) {
   const password_hash = await bcrypt.hash(password, 12);
   const { data: user, error } = await db().from("users")
     .insert({ username, email, password_hash }).select("id, username, email").single();
-  if (error?.code === "23505") return reply("Ye username ya email pehle se bana hua hai", 409);
+  if (error?.code === "23505") return reply("This username or email is already registered", 409);
   if (error) throw error;
 
   await startSession(user);
   await welcome(user);
-  return reply("Account ban gaya");
+  return reply("Account created");
 }
 
 async function login(body) {
   const id = text(body.identifier).trim().toLowerCase();
   const password = text(body.password);
   const column = id.includes("@") ? "email" : "username";
-  const wrong = () => reply("Email/username ya password galat hai", 401);
-  if (!id || !password) return reply("Dono box bhariye", 400);
+  const wrong = () => reply("Email/username or password is incorrect", 401);
+  if (!id || !password) return reply("Please fill in both boxes", 400);
 
   const user = check(await db().from("users").select("*").eq(column, id).maybeSingle());
   if (!user) return wrong();
   if (user.locked_until && new Date(user.locked_until) > new Date())
-    return reply("Bahut galat koshish. 15 minute baad try kijiye.", 429);
+    return reply("Too many wrong attempts. Please try again after 15 minutes.", 429);
 
   // 5 galat password par account 15 minute ke liye lock
   const tries = user.failed_count + 1;
@@ -58,14 +58,14 @@ async function login(body) {
       locked_until: tries >= 5 ? new Date(Date.now() + 15 * 60 * 1000).toISOString() : null,
     })
     .eq("id", user.id).eq("failed_count", user.failed_count).select("id"));
-  if (!claimed.length) return reply("Dobara try kijiye", 429);
+  if (!claimed.length) return reply("Please try again", 429);
 
   if (!(await bcrypt.compare(password, user.password_hash))) return wrong();
 
   check(await db().from("users").update({ failed_count: 0, locked_until: null }).eq("id", user.id));
   await startSession(user);
   await welcome(user);
-  return reply("Login ho gaya");
+  return reply("Logged in");
 }
 
 async function forgot(body) {
@@ -97,7 +97,7 @@ async function forgot(body) {
     await sendCodeMail(user, code);
   } catch (error) {
     console.error("Code mail fail:", error.message);
-    return reply("Mail nahi ja paaya. Thodi der baad try kijiye.", 500);
+    return reply("Could not send the email. Please try again later.", 500);
   }
   return reply(SENT);
 }
@@ -106,9 +106,9 @@ async function reset(body) {
   const email = text(body.email).trim().toLowerCase();
   const code = text(body.code).trim();
   const password = text(body.password);
-  const bad = () => reply("Code galat hai ya expire ho gaya", 400);
+  const bad = () => reply("The code is wrong or has expired", 400);
   if (checkPassword(password)) return reply(checkPassword(password), 400);
-  if (!/^\d{6}$/.test(code)) return reply("6 number ka code likhiye", 400);
+  if (!/^\d{6}$/.test(code)) return reply("Please enter the 6-digit code", 400);
 
   const user = check(await db().from("users").select("id").eq("email", email).maybeSingle());
   if (!user) return bad();
@@ -124,12 +124,12 @@ async function reset(body) {
   check(await db().from("users").update({ password_hash, failed_count: 0, locked_until: null }).eq("id", user.id));
   check(await db().from("reset_codes").update({ expires_at: new Date(0).toISOString() }).eq("user_id", user.id));
   check(await db().from("sessions").delete().eq("user_id", user.id)); // sab devices se logout
-  return reply("Password badal gaya. Ab login kijiye.");
+  return reply("Password changed. Please login now.");
 }
 
 async function logout() {
   await endSession();
-  return reply("Logout ho gaya");
+  return reply("Logged out");
 }
 
 const actions = { signup, login, forgot, reset, logout };
@@ -142,7 +142,7 @@ export async function POST(request, { params }) {
     return await actions[action](body || {});
   } catch (error) {
     console.error(`auth/${action}:`, error.message);
-    return reply("Server mein dikkat aayi. Thodi der baad try kijiye.", 500);
+    return reply("Something went wrong on the server. Please try again later.", 500);
   }
 }
 
@@ -150,9 +150,13 @@ export async function GET(request, { params }) {
   const { action } = await params;
   if (action !== "me") return reply("Not found", 404);
   try {
-    return reply("ok", 200, { user: await currentUser() });
+    const user = await currentUser();
+    if (!user) return reply("ok", 200, { user: null });
+    // Admin hai ya nahi (taaki "Admin Panel" ka link dikhe)
+    const row = check(await db().from("users").select("is_admin").eq("id", user.id).maybeSingle());
+    return reply("ok", 200, { user: { ...user, isAdmin: row?.is_admin === true } });
   } catch (error) {
     console.error("auth/me:", error.message);
-    return reply("Server mein dikkat", 500, { user: null });
+    return reply("Server error", 500, { user: null });
   }
 }

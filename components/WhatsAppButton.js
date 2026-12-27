@@ -15,8 +15,8 @@ export default function WhatsAppButton() {
       className="whatsapp-float"
       target="_blank"
       rel="noopener noreferrer"
-      aria-label="WhatsApp par chat karein"
-      title="WhatsApp par chat karein"
+      aria-label="Chat on WhatsApp"
+      title="Chat on WhatsApp"
     >
       <WhatsAppIcon size={34} />
     </a>

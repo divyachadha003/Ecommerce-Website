@@ -17,7 +17,7 @@ import { SearchIcon, UserIcon, HeartIcon, BagIcon, MenuIcon, CloseIcon } from ".
 
 export default function Navbar() {
   const router = useRouter();
-  const { cartCount, wishlistCount } = useShop(); // icon par number dikhane ke liye
+  const { cartCount, wishlistCount } = useShop(); // badge ke number
   const [menuOpen, setMenuOpen] = useState(false); // mobile menu khula hai ya band
   const [productsOpen, setProductsOpen] = useState(false); // Products ki list khuli hai ya band
   const [query, setQuery] = useState(""); // search box mein jo likha hai
@@ -63,7 +63,7 @@ export default function Navbar() {
               type="button"
               className="dropdown-toggle"
               aria-expanded={productsOpen}
-              aria-label="Categories dikhayein"
+              aria-label="Show categories"
               onClick={() => setProductsOpen(!productsOpen)}
             >
               <svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
@@ -83,7 +83,7 @@ export default function Navbar() {
                   ))}
                 </div>
                 <Link href="/products" className="dropdown-all" onClick={closeMenu}>
-                  Sabhi Products Dekhein &rarr;
+                  View All Products &rarr;
                 </Link>
               </div>
             </div>
@@ -101,7 +101,7 @@ export default function Navbar() {
         <form className="search" onSubmit={handleSearch} role="search">
           <input
             type="search"
-            placeholder="Bartan khojein..."
+            placeholder="Search utensils..."
             value={query}
             onChange={(e) => setQuery(e.target.value)}
             aria-label="Search products"
@@ -113,7 +113,7 @@ export default function Navbar() {
 
         {/* ---------- 4. LOGIN / WISHLIST / CART ---------- */}
         <div className="nav-icons">
-          <Link href="/login" aria-label="Login ya Sign Up" title="Login / Sign Up" onClick={closeMenu}>
+          <Link href="/login" aria-label="Login or Sign Up" title="Login / Sign Up" onClick={closeMenu}>
             <UserIcon />
           </Link>
           <Link href="/wishlist" aria-label="Wishlist" title="Wishlist" onClick={closeMenu}>
@@ -128,7 +128,7 @@ export default function Navbar() {
             type="button"
             className="menu-toggle"
             onClick={() => setMenuOpen(!menuOpen)}
-            aria-label="Menu kholein ya band karein"
+            aria-label="Open or close menu"
           >
             {menuOpen ? <CloseIcon /> : <MenuIcon />}
           </button>

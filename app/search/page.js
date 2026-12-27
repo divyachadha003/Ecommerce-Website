@@ -1,24 +1,27 @@
 /* =====================================================================
    search/page.js  --  Search ka natija  (address: /search?q=steel)
    Navbar ke search box se yahan aate hain.
-   Abhi sample products mein khojta hai. Baad mein database se judega.
+   Product ke naam, category ya description mein khojta hai.
    ===================================================================== */
 
 import Link from "next/link";
 import ProductCard from "../../components/ProductCard";
-import { products, getCategory } from "../../data/products";
+import { getCategory } from "../../data/products";
+import { getProducts } from "../../lib/catalog";
 
 export const metadata = { title: "Search" };
+export const dynamic = "force-dynamic";
 
 export default async function SearchPage({ searchParams }) {
   const params = await searchParams;
   const q = (params.q || "").toString().trim();
   const needle = q.toLowerCase();
+  const products = await getProducts();
 
-  // Product ke naam ya category ke naam mein match ho to dikhao
+  // Product ke naam, category ya description mein match ho to dikhao
   const results = needle
     ? products.filter((p) =>
-        `${p.name} ${getCategory(p.category)?.name || ""}`.toLowerCase().includes(needle)
+        `${p.name} ${getCategory(p.category)?.name || ""} ${p.description || ""}`.toLowerCase().includes(needle)
       )
     : [];
 
@@ -26,7 +29,7 @@ export default async function SearchPage({ searchParams }) {
     <section className="section">
       <div className="container">
         <h1 className="section-title">
-          {q ? `"${q}" ke natije` : "Kuch khojiye"}
+          {q ? `Results for "${q}"` : "Search"}
         </h1>
 
         {results.length > 0 ? (
@@ -39,10 +42,10 @@ export default async function SearchPage({ searchParams }) {
           <div className="empty-state">
             <p>
               {q
-                ? "Is naam ka koi bartan nahi mila. Koi aur shabd try karein."
-                : "Upar search box mein bartan ka naam likhein."}
+                ? "No utensils found with that name. Please try another word."
+                : "Type the name of a utensil in the search box above."}
             </p>
-            <Link href="/" className="btn btn-solid">Home Par Wapas Jayein</Link>
+            <Link href="/" className="btn btn-solid">Back to Home</Link>
           </div>
         )}
       </div>

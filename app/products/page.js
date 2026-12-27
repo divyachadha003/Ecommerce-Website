@@ -1,17 +1,20 @@
 /* =====================================================================
    products/page.js  --  Saare products ka page  (address: /products)
    Category chunne par:  /products?category=plates
-   Categories aur products data/products.js se aate hain.
+   Categories data/products.js se, products database se aate hain.
    ===================================================================== */
 
 import Link from "next/link";
 import ProductCard from "../../components/ProductCard";
-import { categories, products, getCategory } from "../../data/products";
+import { categories, getCategory } from "../../data/products";
+import { getProducts } from "../../lib/catalog";
 
 export const metadata = { title: "Products" };
+export const dynamic = "force-dynamic";
 
 export default async function ProductsPage({ searchParams }) {
   const params = await searchParams;
+  const products = await getProducts();
   const active = getCategory((params.category || "").toString()); // chuni hui category (ya khali)
 
   // Category chuni hai to sirf wahi products, warna sabhi
@@ -22,8 +25,8 @@ export default async function ProductsPage({ searchParams }) {
       {/* ---------- 1. PAGE KA HEADING ---------- */}
       <section className="page-banner">
         <div className="container">
-          <p className="eyebrow">{active ? "Category" : "Humara Collection"}</p>
-          <h1>{active ? active.name : "Sabhi Products"}</h1>
+          <p className="eyebrow">{active ? "Category" : "Our Collection"}</p>
+          <h1>{active ? active.name : "All Products"}</h1>
         </div>
       </section>
 
@@ -32,7 +35,7 @@ export default async function ProductsPage({ searchParams }) {
           {/* ---------- 2. CATEGORY KE BUTTON ---------- */}
           <div className="chips" aria-label="Categories">
             <Link href="/products" className={`chip ${!active ? "active" : ""}`}>
-              Sabhi ({products.length})
+              All ({products.length})
             </Link>
             {categories.map((cat) => {
               const count = products.filter((p) => p.category === cat.slug).length;
@@ -57,8 +60,8 @@ export default async function ProductsPage({ searchParams }) {
             </div>
           ) : (
             <div className="empty-state">
-              <p>Is category mein abhi koi product nahi hai. Jaldi hi naye bartan aayenge.</p>
-              <Link href="/products" className="btn btn-solid">Sabhi Products Dekhein</Link>
+              <p>There are no products in this category yet. New utensils are coming soon.</p>
+              <Link href="/products" className="btn btn-solid">View All Products</Link>
             </div>
           )}
         </div>

@@ -14,10 +14,10 @@ import { siteData } from "../data/siteData";
 // Browser tab mein dikhne wala naam aur Google ke liye description
 export const metadata = {
   title: {
-    default: `${siteData.shopName} | Steel, Pital aur Tamba ke Bartan`,
+    default: `${siteData.shopName} | Steel, Brass and Copper Utensils`,
     template: `%s | ${siteData.shopName}`,
   },
-  description: `${siteData.shopName} - steel, pital, tamba aur non-stick bartanon ki badi range, sahi daam par.`,
+  description: `${siteData.shopName} - a wide range of steel, brass, copper and non-stick utensils at fair prices.`,
 };
 
 export default function RootLayout({ children }) {

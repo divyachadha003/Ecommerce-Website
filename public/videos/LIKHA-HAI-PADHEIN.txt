@@ -1,4 +1,4 @@
-VIDEO KAISE LAGAYEIN
+2VIDEO KAISE LAGAYEIN
 --------------------
 1. Apni video ko is folder (public/videos) mein daalein.
 2. Naam rakhein:  hero.mp4
